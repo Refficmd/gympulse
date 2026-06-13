@@ -20,46 +20,99 @@
 
         {{-- Floating Pill Navbar --}}
         <header class="fixed top-5 left-0 right-0 z-50 flex justify-center pointer-events-none">
-            <nav class="pointer-events-auto flex items-center gap-1 px-2 py-2 rounded-full"
+            <nav class="pointer-events-auto inline-flex items-center gap-1 px-2 py-2 rounded-full"
                  style="background: rgba(18,18,18,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.3);">
 
-                {{-- Logo dot --}}
-                <a href="{{ route('home') }}" class="flex items-center justify-center w-10 h-10 rounded-full mr-1"
-                   style="background: rgba(40,40,40,0.9); border: 1px solid rgba(255,255,255,0.1);">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                        <polygon points="9,1 16.5,5 16.5,13 9,17 1.5,13 1.5,5" fill="#4a7c59" stroke="#3d6849" stroke-width="0.5"/>
-                        <circle cx="9" cy="9" r="3" fill="#5a8f69"/>
-                    </svg>
+                {{-- Logo: hexagon dot --}}
+                <a href="{{ route('home') }}"
+                   class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full mr-1 hover:bg-white/5 transition-colors duration-200">
+                    {{-- Hexagon icon --}}
+                    <span class="flex items-center justify-center w-7 h-7 rounded-full flex-shrink-0"
+                          style="background: rgba(40,40,40,0.9); border: 1px solid rgba(255,255,255,0.1);">
+                        <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+                            <polygon points="9,1 16.5,5 16.5,13 9,17 1.5,13 1.5,5" fill="#4a7c59" stroke="#3d6849" stroke-width="0.5"/>
+                            <circle cx="9" cy="9" r="3" fill="#5a8f69"/>
+                        </svg>
+                    </span>
                 </a>
 
+                {{-- Divider --}}
+                <span class="w-px h-4 mx-1 flex-shrink-0" style="background: rgba(255,255,255,0.10);"></span>
+
+                {{-- Nav links --}}
                 <a href="{{ route('articles.index') }}"
-                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8"
+                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8 {{ request()->routeIs('articles.*') ? 'bg-white/10' : '' }}"
                    style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;">
                     Articles
                 </a>
-                <a href="{{ route('categories.show', 'training') }}"
+                <a href="/#categories"
                    class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8"
-                   style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;"
-                   onclick="window.location='{{ route('articles.index') }}'; return false;">
+                   style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;">
                     Categories
                 </a>
                 <a href="{{ route('about') }}"
-                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8"
+                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8 {{ request()->routeIs('about') ? 'bg-white/10' : '' }}"
                    style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;">
                     About
                 </a>
                 <a href="{{ route('contact') }}"
-                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8"
+                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8 {{ request()->routeIs('contact') ? 'bg-white/10' : '' }}"
                    style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;">
                     Contact
                 </a>
 
+                {{-- Read button --}}
                 <a href="{{ route('articles.index') }}"
-                   class="ml-1 px-5 py-2 text-sm font-semibold rounded-full transition-all duration-200"
+                   class="ml-1 px-5 py-2 text-sm font-semibold rounded-full transition-all duration-200 hover:bg-cream-100"
                    style="background: #fff; color: #111; letter-spacing: 0.01em;">
                     Read
                 </a>
+
+                {{-- Mobile hamburger (hidden on md+) --}}
+                <button @click="mobileOpen = !mobileOpen"
+                        class="md:hidden ml-1 w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+                        style="color: rgba(255,255,255,0.8);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path :class="{'hidden': mobileOpen, 'block': !mobileOpen}"
+                              stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"/>
+                        <path :class="{'hidden': !mobileOpen, 'block': mobileOpen}"
+                              stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
             </nav>
+
+            {{-- Mobile dropdown --}}
+            <div x-show="mobileOpen"
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 -translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 -translate-y-2"
+                 class="absolute top-full mt-2 left-4 right-4 md:hidden rounded-2xl overflow-hidden pointer-events-auto"
+                 style="background: rgba(18,18,18,0.96); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 8px 32px rgba(0,0,0,0.5);">
+                <div class="py-2">
+                    <a href="{{ route('articles.index') }}"
+                       class="block px-5 py-3 text-sm font-medium hover:bg-white/5 transition-colors"
+                       style="color: rgba(255,255,255,0.75);">Articles</a>
+                    <a href="/#categories"
+                       class="block px-5 py-3 text-sm font-medium hover:bg-white/5 transition-colors"
+                       style="color: rgba(255,255,255,0.75);">Categories</a>
+                    <a href="{{ route('about') }}"
+                       class="block px-5 py-3 text-sm font-medium hover:bg-white/5 transition-colors"
+                       style="color: rgba(255,255,255,0.75);">About</a>
+                    <a href="{{ route('contact') }}"
+                       class="block px-5 py-3 text-sm font-medium hover:bg-white/5 transition-colors"
+                       style="color: rgba(255,255,255,0.75);">Contact</a>
+                    <div class="px-4 pt-2 pb-3 mt-1" style="border-top: 1px solid rgba(255,255,255,0.07);">
+                        <a href="{{ route('articles.index') }}"
+                           class="block w-full text-center px-5 py-2.5 rounded-full text-sm font-semibold"
+                           style="background: #fff; color: #111;">Read</a>
+                    </div>
+                </div>
+            </div>
         </header>
 
         <main class="flex-1">
@@ -72,6 +125,16 @@
             @endif
 
             @yield('content')
+            {{-- Floating Contact Us button --}}
+        <a href="{{ route('contact') }}"
+           class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+           style="background: #111; box-shadow: 0 4px 20px rgba(0,0,0,0.35);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            Contact Us
+        </a>
         </main>
 
         {{-- Footer --}}
@@ -95,8 +158,8 @@
 
                     {{-- Right: Current issue + social --}}
                     <div class="lg:text-right">
-                        <p class="uppercase tracking-[0.18em] text-[10px] font-semibold mb-3" style="color: rgba(255,255,255,0.3);">Current Issue</p>
-                        <p class="font-serif text-3xl font-bold mb-5" style="color: #fff; font-family: 'Playfair Display', serif;">Vol. XII — June 2026</p>
+                        <p class="uppercase tracking-[0.18em] text-[10px] font-semibold mb-3" style="color: rgba(255,255,255,0.3);"></p>
+                        <p class="font-serif text-3xl font-bold mb-5" style="color: #fff; font-family: 'Playfair Display', serif;"></p>
                         <div class="flex gap-6 lg:justify-end" style="color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;">
                             <a href="#" class="hover:text-white transition-colors">Instagram</a>
                             <a href="#" class="hover:text-white transition-colors">Twitter</a>

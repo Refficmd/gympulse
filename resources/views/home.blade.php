@@ -114,8 +114,8 @@
                     @foreach($sideFeatures as $sideArticle)
                     @php $readTime = max(1, ceil(str_word_count(strip_tags($sideArticle->content)) / 200)); @endphp
                     <a href="{{ route('articles.show', $sideArticle->slug) }}"
-                       class="flex group hover:bg-white transition-colors duration-300"
-                       style="flex: 1; border-bottom: 1px solid rgba(0,0,0,0.08); text-decoration: none;">
+                       class="flex group hover:bg-neutral-50 transition-colors duration-300"
+                       style="flex: 1; border-bottom: 1px solid rgba(0,0,0,0.07); text-decoration: none; min-height: 200px;">
                         {{-- Small image left --}}
                         @if($sideArticle->image)
                         <div style="width: 130px; flex-shrink: 0; overflow: hidden;">
@@ -125,14 +125,14 @@
                         </div>
                         @endif
                         {{-- Text right --}}
-                        <div class="flex flex-col justify-between p-6" style="flex: 1; min-width: 0;">
+                            <div class="flex flex-col justify-center p-7" style="flex: 1; min-width: 0; gap: 12px;">
                             @if($sideArticle->category)
-                            <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #777; font-family: 'Inter', sans-serif;">{{ $sideArticle->category->name }}</span>
+                            <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #888; font-family: 'Inter', sans-serif;">{{ $sideArticle->category->name }}</span>
                             @endif
-                            <h4 style="font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #111; line-height: 1.3; margin: 10px 0;">{{ $sideArticle->title }}</h4>
-                            <div class="flex items-center justify-between">
-                                <span style="font-size: 11px; color: #999; font-family: 'Inter', sans-serif;">{{ $sideArticle->author }}</span>
-                                <span style="font-size: 11px; color: #bbb; font-family: 'Inter', sans-serif;">{{ $readTime }} min</span>
+                            <h4 style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #111; line-height: 1.35; margin: 0;">{{ $sideArticle->title }}</h4>
+                            <div class="flex items-center justify-between" style="margin-top: 8px;">
+                                <span style="font-size: 11px; color: #aaa; font-family: 'Inter', sans-serif;">{{ $sideArticle->author }}</span>
+                                <span style="font-size: 11px; color: #ccc; font-family: 'Inter', sans-serif;">{{ $readTime }} min</span>
                             </div>
                         </div>
                     </a>
@@ -143,10 +143,10 @@
     </section>
     @endif
 
-    {{-- CATEGORIES —— "What Are You Working On?" --}}
+{{-- CATEGORIES —— "What Are You Working On?" --}}
     @if($categories->count())
-    <section style="background: #0a0a0a; padding: 80px 0 90px;">
-        <div class="container-premium">
+    <section id="categories" style="background: #0a0a0a; padding: 80px 0 0;">
+        <div class="container-premium" style="padding-bottom: 80px;">
             {{-- Header --}}
             <div class="mb-16">
                 <div class="flex items-center gap-3 mb-5">
@@ -156,43 +156,52 @@
                 <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 60px); font-weight: 700; color: #fff; line-height: 1.1; margin: 0;">What Are You<br>Working On?</h2>
             </div>
 
-            {{-- Category rows (editorial directory style) --}}
+            {{-- Category rows --}}
             <div>
                 @foreach($categories as $category)
                 <a href="{{ route('categories.show', $category->slug) }}"
-                   class="flex items-center group"
-                   style="border-top: 1px solid rgba(255,255,255,0.07); padding: 28px 0; text-decoration: none; transition: padding-left 0.3s;">
-                    <span style="font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.2); font-family: 'Inter', sans-serif; width: 40px; flex-shrink: 0; letter-spacing: 0.05em;">
+                   class="category-item"
+                   style="display: flex; align-items: center; border-top: 1px solid rgba(255,255,255,0.07); padding: 24px 0; text-decoration: none;">
+
+                    <span style="font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.2); font-family: 'Inter', sans-serif; width: 48px; flex-shrink: 0; letter-spacing: 0.05em;">
                         {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
                     </span>
-                    <span style="font-family: 'Playfair Display', serif; font-size: clamp(26px, 3.5vw, 42px); font-weight: 700; color: #fff; flex: 1; transition: color 0.3s; padding-left: 16px;"
-                          class="group-hover:text-[#c8a96e]">
+
+                    <span class="cat-name" style="font-family: 'Playfair Display', serif; font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; color: #fff; padding-left: 8px; flex-shrink: 0; transition: color 0.25s ease;">
                         {{ $category->name }}
                     </span>
-                    <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.25); font-family: 'Inter', sans-serif; white-space: nowrap;">
+
+                    <span class="cat-sub" style="font-size: 13px; color: rgba(255,255,255,0.35); font-family: 'Inter', sans-serif; font-style: italic; margin-left: 28px; flex: 1; opacity: 0; transform: translateX(-8px); transition: opacity 0.3s ease, transform 0.3s ease;">
+                        {{ $category->articles_count }} {{ Str::plural('article', $category->articles_count) }} · Explore
+                    </span>
+
+                    <span class="cat-count" style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.25); font-family: 'Inter', sans-serif; white-space: nowrap; transition: opacity 0.25s ease;">
                         {{ $category->articles_count }} Articles
                     </span>
+
+                    <span class="cat-arrow" style="color: #c8a96e; margin-left: 16px; flex-shrink: 0; opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s ease;">↗</span>
+
                 </a>
                 @endforeach
-                {{-- Bottom border --}}
                 <div style="border-top: 1px solid rgba(255,255,255,0.07);"></div>
             </div>
         </div>
+
+        {{-- Smooth transition dari hitam ke cream --}}
+        <div style="height: 80px; background: linear-gradient(to bottom, #0a0a0a 0%, #f0ede6 100%);"></div>
     </section>
     @endif
 
-    {{-- QUOTE SECTION --}}
-    <section style="background: #f0ede6; padding: 100px 0;">
+{{-- QUOTE SECTION --}}
+    <section style="background: #f0ede6; padding: 60px 0 100px;">
         <div class="container-premium">
             <div class="flex flex-col items-center text-center" style="max-width: 760px; margin: 0 auto;">
-                {{-- Vertical line above --}}
                 <div style="width: 1px; height: 60px; background: rgba(0,0,0,0.15); margin-bottom: 40px;"></div>
 
                 <blockquote style="font-family: 'Playfair Display', serif; font-size: clamp(20px, 2.8vw, 30px); font-style: italic; color: #1a1a1a; line-height: 1.6; font-weight: 500; margin: 0 0 36px;">
                     "The athletes who make the most consistent progress are rarely the ones who train hardest in any given week. They are the ones who train consistently over years."
                 </blockquote>
 
-                {{-- Attribution with lines --}}
                 <div class="flex items-center gap-5">
                     <div style="width: 36px; height: 1px; background: #b5804a;"></div>
                     <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #b5804a; font-family: 'Inter', sans-serif;">Dr. Marcus Reid — Lead Science Writer</span>
@@ -202,11 +211,10 @@
         </div>
     </section>
 
-    {{-- LATEST ARTICLES —— "Fresh from the Desk" --}}
+{{-- LATEST ARTICLES —— "Fresh from the Desk" --}}
     @if($latestArticles->count())
     <section style="background: #f5f4f0; padding: 80px 0 90px;">
         <div class="container-premium">
-            {{-- Header row --}}
             <div class="flex items-end justify-between mb-12">
                 <div>
                     <div class="flex items-center gap-3 mb-4">
@@ -221,14 +229,12 @@
                 </a>
             </div>
 
-            {{-- 2-column grid, large image cards --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
                 @foreach($latestArticles->take(4) as $article)
                 @php $readTime = max(1, ceil(str_word_count(strip_tags($article->content)) / 200)); @endphp
                 <article class="group" style="background: transparent;">
-                    {{-- Image: large aspect ratio --}}
                     @if($article->image)
-                    <div class="relative overflow-hidden" style="aspect-ratio: 16/9;">
+                    <div class="relative overflow-hidden" style="aspect-ratio: 4/3;">
                         @if($article->category)
                         <span class="absolute top-4 left-4 z-10"
                               style="font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: rgba(30,30,30,0.75); padding: 5px 10px; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px);">
@@ -239,17 +245,18 @@
                              class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700">
                     </div>
                     @endif
-                    {{-- Text below --}}
-                    <div style="padding: 18px 0 0;">
-                        <p style="font-size: 11px; color: #999; font-family: 'Inter', sans-serif; margin-bottom: 8px;">
+                    <div style="padding: 20px 0 0;">
+                        <p style="font-size: 11px; color: #999; font-family: 'Inter', sans-serif; margin-bottom: 10px; letter-spacing: 0.02em;">
                             {{ $article->published_at->format('F j, Y') }} &nbsp;·&nbsp; {{ $readTime }} min read
                         </p>
-                        <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 6px;">
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 8px;">
                             <a href="{{ route('articles.show', $article->slug) }}" style="color: inherit; text-decoration: none;">{{ $article->title }}</a>
                         </h3>
                         @if($article->excerpt)
-                        <p style="font-size: 13px; color: #666; line-height: 1.55; font-family: 'Inter', sans-serif;">{{ Str::limit($article->excerpt, 90) }}</p>
+                        <p style="font-size: 13px; color: #666; line-height: 1.6; font-family: 'Inter', sans-serif; margin-bottom: 14px;">{{ Str::limit($article->excerpt, 90) }}</p>
                         @endif
+                        {{-- Author --}}
+                        <p style="font-size: 12px; color: #999; font-family: 'Inter', sans-serif;">{{ $article->author }}</p>
                     </div>
                 </article>
                 @endforeach

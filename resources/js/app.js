@@ -67,3 +67,25 @@ document.addEventListener('DOMContentLoaded', function () {
         counters.forEach((counter) => observer.observe(counter));
     }
 });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.category-item').forEach(function (row) {
+        row.addEventListener('mouseenter', function () {
+            row.querySelector('.cat-name').style.color = '#c8a96e';
+            row.querySelector('.cat-sub').style.opacity = '1';
+            row.querySelector('.cat-sub').style.transform = 'translateX(0)';
+            row.querySelector('.cat-count').style.opacity = '0';
+            row.querySelector('.cat-arrow').style.opacity = '1';
+            row.querySelector('.cat-arrow').style.transform = 'translateX(0)';
+        });
+        row.addEventListener('mouseleave', function () {
+            row.querySelector('.cat-name').style.color = '#fff';
+            row.querySelector('.cat-sub').style.opacity = '0';
+            row.querySelector('.cat-sub').style.transform = 'translateX(-8px)';
+            row.querySelector('.cat-count').style.opacity = '1';
+            row.querySelector('.cat-arrow').style.opacity = '0';
+            row.querySelector('.cat-arrow').style.transform = 'translateX(-6px)';
+        });
+    });
+});
