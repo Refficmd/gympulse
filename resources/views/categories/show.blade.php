@@ -1,41 +1,56 @@
 @extends('layouts.public')
 
-@section('title', $category->name . ' - GymPulse')
-@section('meta_title', $category->name . ' - GymPulse')
-@section('meta_description', 'Browse all articles in the ' . $category->name . ' category. Find expert fitness tips, guides, and advice.')
+@section('title', $category->name . ' — GymPulse')
+@section('meta_description', 'Browse all articles in the ' . $category->name . ' category. Premium fitness intelligence and performance editorial.')
 
 @section('content')
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="flex items-center gap-4 mb-8">
-            <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center">
-                <i class="{{ $category->icon }} text-2xl text-indigo-600 dark:text-indigo-400"></i>
-            </div>
-            <div>
-                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100">
+    {{-- Header --}}
+    <section class="pt-36 pb-16 md:pt-44 md:pb-20 bg-neutral-900">
+        <div class="container-premium">
+            <div class="max-w-2xl" data-aos="fade-up">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 flex items-center justify-center border border-sage-700 text-sage-400 text-xl">
+                        <i class="{{ $category->icon }}"></i>
+                    </div>
+                    <span class="badge bg-sage-600 text-white">Category</span>
+                </div>
+
+                <h1 class="heading-serif text-heading-md md:text-heading text-white mb-3">
                     {{ $category->name }}
                 </h1>
-                <p class="text-gray-500 dark:text-gray-400 mt-1">
+                <p class="text-neutral-400 text-base md:text-lg">
                     {{ $articles->total() }} {{ Str::plural('article', $articles->total()) }}
                 </p>
             </div>
         </div>
+    </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @forelse($articles as $article)
-                <x-public.article-card :article="$article" />
-            @empty
-                <div class="col-span-full text-center py-16">
-                    <i class="fas fa-newspaper text-5xl text-gray-300 dark:text-gray-600 mb-4"></i>
-                    <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">No articles yet</h3>
-                    <p class="text-gray-500 dark:text-gray-500">No articles in this category yet. Check back later.</p>
+    {{-- Grid --}}
+    <section class="section-padding">
+        <div class="container-premium">
+            @if($articles->count())
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    @foreach($articles as $article)
+                        <x-public.article-card :article="$article" />
+                    @endforeach
                 </div>
-            @endforelse
-        </div>
 
-        @if($articles->hasPages())
-            <div class="mt-8">
-                {{ $articles->links() }}
-            </div>
-        @endif
-    </div>
+                @if($articles->hasPages())
+                    <div class="mt-16" data-aos="fade-up">
+                        {{ $articles->links() }}
+                    </div>
+                @endif
+            @else
+                <div class="text-center py-24" data-aos="fade-up">
+                    <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                        <i class="{{ $category->icon }} text-3xl text-neutral-300"></i>
+                    </div>
+                    <h3 class="heading-serif text-heading-sm text-neutral-900 mb-3">No articles yet</h3>
+                    <p class="text-neutral-500 text-sm max-w-md mx-auto">
+                        Articles in {{ $category->name }} are coming soon. Stay tuned.
+                    </p>
+                </div>
+            @endif
+        </div>
+    </section>
 @endsection

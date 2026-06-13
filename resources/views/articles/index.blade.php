@@ -1,74 +1,87 @@
 @extends('layouts.public')
 
-@section('title', 'Articles - GymPulse')
-@section('meta_title', 'Articles - GymPulse')
-@section('meta_description', 'Browse our collection of fitness articles, workout guides, nutrition tips, and healthy lifestyle advice.')
+@section('title', 'Articles — GymPulse')
+@section('meta_description', 'Browse our premium archive of fitness articles, training guides, nutrition science, and performance editorial.')
 
 @section('content')
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-            <div>
-                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100">
-                    <i class="fas fa-newspaper text-indigo-500 mr-2"></i>Articles
+    {{-- Header --}}
+    <section class="pt-36 pb-16 md:pt-44 md:pb-20 bg-neutral-900">
+        <div class="container-premium">
+            <div class="max-w-2xl" data-aos="fade-up">
+                <span class="badge bg-sage-600 text-white mb-5">Library</span>
+                <h1 class="heading-serif text-heading-md md:text-heading text-white mb-4">
+                    Articles
                 </h1>
-                <p class="text-gray-500 dark:text-gray-400 mt-1">
+                <p class="text-neutral-400 text-base md:text-lg max-w-xl leading-relaxed">
                     @if(request('search'))
-                        Search results for "<strong>{{ request('search') }}</strong>"
+                        Search results for "<strong class="text-white">{{ request('search') }}</strong>"
                     @elseif(request('category'))
-                        Showing articles in selected category
+                        Articles in selected category
                     @else
-                        Explore our latest fitness and health content
+                        Expert-crafted fitness intelligence and performance editorial
                     @endif
                 </p>
             </div>
 
-            <form method="GET" action="{{ route('articles.index') }}" class="flex gap-2">
-                @if(request('category'))
-                    <input type="hidden" name="category" value="{{ request('category') }}">
-                @endif
-                <input type="text" name="search" placeholder="Search articles..." value="{{ request('search') }}"
-                       class="w-full md:w-64 px-4 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">
-                    <i class="fas fa-search"></i>
-                </button>
-            </form>
-        </div>
-
-        @if(request('search'))
-            <div class="mb-6">
-                <a href="{{ route('articles.index') }}" class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">
-                    <i class="fas fa-times mr-1"></i>Clear search
-                </a>
+            <div class="mt-8 flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="100">
+                <form method="GET" action="{{ route('articles.index') }}" class="flex-1 flex gap-3">
+                    @if(request('category'))
+                        <input type="hidden" name="category" value="{{ request('category') }}">
+                    @endif
+                    <input type="text" name="search" placeholder="Search articles..." value="{{ request('search') }}"
+                           class="flex-1 premium-input bg-white/5 border-neutral-700 text-white placeholder:text-neutral-500 focus:bg-white/10">
+                    <button type="submit" class="btn-primary flex-shrink-0">
+                        <i class="fas fa-search mr-2"></i>
+                        Search
+                    </button>
+                </form>
             </div>
-        @endif
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @forelse($articles as $article)
-                <x-public.article-card :article="$article" />
-            @empty
-                <div class="col-span-full text-center py-16">
-                    <i class="fas fa-newspaper text-5xl text-gray-300 dark:text-gray-600 mb-4"></i>
-                    <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">No articles found</h3>
-                    <p class="text-gray-500 dark:text-gray-500 mb-4">
+            @if(request('search'))
+                <div class="mt-4" data-aos="fade-up">
+                    <a href="{{ route('articles.index') }}" class="text-sm text-sage-400 hover:text-sage-300 transition-colors">
+                        <i class="fas fa-times mr-1"></i>Clear search
+                    </a>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- Grid --}}
+    <section class="section-padding">
+        <div class="container-premium">
+            @if($articles->count())
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    @foreach($articles as $article)
+                        <x-public.article-card :article="$article" />
+                    @endforeach
+                </div>
+
+                @if($articles->hasPages())
+                    <div class="mt-16" data-aos="fade-up">
+                        {{ $articles->withQueryString()->links() }}
+                    </div>
+                @endif
+            @else
+                <div class="text-center py-24" data-aos="fade-up">
+                    <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-newspaper text-3xl text-neutral-300"></i>
+                    </div>
+                    <h3 class="heading-serif text-heading-sm text-neutral-900 mb-3">No articles found</h3>
+                    <p class="text-neutral-500 text-sm mb-6 max-w-md mx-auto">
                         @if(request('search'))
                             No articles match your search. Try different keywords.
                         @else
-                            No articles available yet.
+                            No articles available yet. Check back soon.
                         @endif
                     </p>
                     @if(request('search'))
-                        <a href="{{ route('articles.index') }}" class="text-indigo-600 dark:text-indigo-400 hover:underline">
-                            View all articles
+                        <a href="{{ route('articles.index') }}" class="btn-primary">
+                            <i class="fas fa-times mr-2"></i>Clear Search
                         </a>
                     @endif
                 </div>
-            @endforelse
+            @endif
         </div>
-
-        @if($articles->hasPages())
-            <div class="mt-8">
-                {{ $articles->withQueryString()->links() }}
-            </div>
-        @endif
-    </div>
+    </section>
 @endsection

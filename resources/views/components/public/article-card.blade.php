@@ -1,44 +1,68 @@
 @props(['article'])
 
-<article class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-md transition-shadow">
-    <a href="{{ route('articles.show', $article->slug) }}">
-        <img src="{{ $article->image_url }}"
-             alt="{{ $article->title }}"
-             class="w-full h-48 object-cover">
-    </a>
+@php
+    $readTime = max(1, ceil(str_word_count(strip_tags($article->content)) / 200));
+    $hasImage = $article->image !== null;
+@endphp
 
-    <div class="p-5">
-        @if($article->category)
-            <a href="{{ route('categories.show', $article->category->slug) }}"
-               class="inline-block px-3 py-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 rounded-full mb-3">
-                <i class="{{ $article->category->icon }} mr-1"></i>
-                {{ $article->category->name }}
+<article class="group relative overflow-hidden bg-neutral-900" data-aos="fade-up">
+
+    {{-- Full-bleed image --}}
+    <div class="img-magazine w-full" style="height: clamp(420px, 55vw, 640px);">
+        @if($hasImage)
+            <a href="{{ route('articles.show', $article->slug) }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ $article->image_url }}"
+                     alt="{{ $article->title }}"
+                     class="w-full h-full object-cover">
             </a>
+        @else
+            <div class="w-full h-full bg-neutral-800"></div>
         @endif
+    </div>
 
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2 line-clamp-2">
-            <a href="{{ route('articles.show', $article->slug) }}" class="hover:text-indigo-600 dark:hover:text-indigo-400">
+    {{-- Gradient overlay --}}
+    <div class="card-overlay-gradient"></div>
+
+    {{-- Top-left category tag --}}
+    @if($article->category)
+        <div class="absolute top-7 left-7 z-10">
+            <a href="{{ route('categories.show', $article->category->slug) }}"
+               class="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors duration-300">
+                {{ $article->category->name }}&nbsp;&nbsp;·&nbsp;&nbsp;Cover Story
+            </a>
+        </div>
+    @endif
+
+    {{-- Bottom overlay: accent line + title + excerpt + meta --}}
+    <div class="absolute bottom-0 left-0 right-0 z-10 p-8 md:p-10 lg:p-12">
+
+        {{-- Small accent line --}}
+        <div class="w-8 h-px bg-gold-400 mb-6"></div>
+
+        {{-- Title --}}
+        <h2 class="heading-serif text-heading-md md:text-heading text-white mb-4 leading-tight">
+            <a href="{{ route('articles.show', $article->slug) }}"
+               class="hover:text-gold-400 transition-colors duration-300">
                 {{ $article->title }}
             </a>
-        </h3>
+        </h2>
 
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+        {{-- Excerpt --}}
+        <p class="text-white/60 text-sm md:text-base leading-relaxed mb-6 max-w-xl line-clamp-2">
             {{ $article->excerpt }}
         </p>
 
-        <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-500">
-            <span>
-                <i class="far fa-user mr-1"></i>{{ $article->author }}
-            </span>
-            <span>
-                <i class="far fa-calendar mr-1"></i>{{ $article->published_at->format('M d, Y') }}
-            </span>
+        {{-- Meta --}}
+        <div class="flex items-center gap-5 text-[11px] text-white/40 uppercase tracking-wider">
+            <span>{{ $article->author }}</span>
+            <span class="w-px h-3 bg-white/20 flex-shrink-0"></span>
+            <span>{{ $readTime }} min read</span>
+            @if($article->published_at)
+                <span class="w-px h-3 bg-white/20 flex-shrink-0"></span>
+                <span>{{ $article->published_at->format('M d, Y') }}</span>
+            @endif
         </div>
 
-        <a href="{{ route('articles.show', $article->slug) }}"
-           class="mt-4 inline-flex items-center text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
-            Read More
-            <i class="fas fa-arrow-right ml-1 text-xs"></i>
-        </a>
     </div>
+
 </article>
