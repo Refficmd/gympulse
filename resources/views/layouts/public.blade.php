@@ -6,11 +6,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', config('app.name', 'GymPulse'))</title>
-    <meta name="description" content="@yield('meta_description', 'GymPulse — premium fitness intelligence, performance science, and the art of athletic living.')">
+    <meta name="description" content="@yield('meta_description', 'GymPulse — premium fitness editorial for athletes who think.')">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -18,101 +18,48 @@
 <body>
     <div x-data="{ mobileOpen: false }" class="min-h-screen flex flex-col">
 
-        <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 navbar-transparent">
-            <div class="container-premium">
-                <div class="flex items-center justify-between h-20 md:h-24">
+        {{-- Floating Pill Navbar --}}
+        <header class="fixed top-5 left-0 right-0 z-50 flex justify-center pointer-events-none">
+            <nav class="pointer-events-auto flex items-center gap-1 px-2 py-2 rounded-full"
+                 style="background: rgba(18,18,18,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.3);">
 
-                    {{-- Logo --}}
-                    <a href="{{ route('home') }}" class="nav-logo flex items-center gap-2.5 text-white transition-colors duration-300">
-                        {{-- Hexagon SVG mark --}}
-                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="flex-shrink-0">
-                            <path d="M14 2L25.258 8.5V21.5L14 28L2.742 21.5V8.5L14 2Z" fill="#5a7a5a" />
-                            <path d="M14 7L20.928 11V19L14 23L7.072 19V11L14 7Z" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="0.75"/>
-                            <circle cx="14" cy="15" r="2.5" fill="rgba(255,255,255,0.5)"/>
-                        </svg>
-                        <span class="text-lg font-bold tracking-tight">GymPulse</span>
-                    </a>
+                {{-- Logo dot --}}
+                <a href="{{ route('home') }}" class="flex items-center justify-center w-10 h-10 rounded-full mr-1"
+                   style="background: rgba(40,40,40,0.9); border: 1px solid rgba(255,255,255,0.1);">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <polygon points="9,1 16.5,5 16.5,13 9,17 1.5,13 1.5,5" fill="#4a7c59" stroke="#3d6849" stroke-width="0.5"/>
+                        <circle cx="9" cy="9" r="3" fill="#5a8f69"/>
+                    </svg>
+                </a>
 
-                    {{-- Desktop nav --}}
-                    <nav class="hidden lg:flex items-center gap-8">
-                        <a href="{{ route('articles.index') }}"
-                           class="text-sm font-medium text-white/80 hover:text-white transition-colors duration-300 {{ request()->routeIs('articles.*') ? 'text-white' : '' }}">
-                            Articles
-                        </a>
-                        <a href="/#categories"
-                           class="text-sm font-medium text-white/80 hover:text-white transition-colors duration-300">
-                            Categories
-                        </a>
-                        <a href="{{ route('about') }}"
-                           class="text-sm font-medium text-white/80 hover:text-white transition-colors duration-300 {{ request()->routeIs('about') ? 'text-white' : '' }}">
-                            About
-                        </a>
-                        <a href="{{ route('contact') }}"
-                           class="text-sm font-medium text-white/80 hover:text-white transition-colors duration-300 {{ request()->routeIs('contact') ? 'text-white' : '' }}">
-                            Contact
-                        </a>
-                    </nav>
+                <a href="{{ route('articles.index') }}"
+                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8"
+                   style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;">
+                    Articles
+                </a>
+                <a href="{{ route('categories.show', 'training') }}"
+                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8"
+                   style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;"
+                   onclick="window.location='{{ route('articles.index') }}'; return false;">
+                    Categories
+                </a>
+                <a href="{{ route('about') }}"
+                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8"
+                   style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;">
+                    About
+                </a>
+                <a href="{{ route('contact') }}"
+                   class="px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-white/8"
+                   style="color: rgba(255,255,255,0.82); letter-spacing: 0.01em;">
+                    Contact
+                </a>
 
-                    {{-- Right side: ADMIN + Read button --}}
-                    <div class="hidden lg:flex items-center gap-4">
-                        <div class="w-px h-5 bg-white/20 flex-shrink-0"></div>
-                        <a href="/admin"
-                           class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 hover:text-white/70 transition-colors duration-300">
-                            Admin
-                        </a>
-                        <a href="{{ route('articles.index') }}"
-                           class="nav-read-btn inline-flex items-center px-5 py-2 border border-white text-white text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-white hover:text-neutral-900 transition-all duration-300">
-                            Read
-                        </a>
-                    </div>
-
-                    {{-- Mobile hamburger --}}
-                    <button @click="mobileOpen = !mobileOpen"
-                            class="lg:hidden w-10 h-10 flex items-center justify-center text-white">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path :class="{'hidden': mobileOpen, 'inline-flex': !mobileOpen}"
-                                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M4 6h16M4 12h16M4 18h16"/>
-                            <path :class="{'hidden': !mobileOpen, 'inline-flex': mobileOpen}"
-                                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-
-                {{-- Mobile menu --}}
-                <div :class="{'block': mobileOpen, 'hidden': !mobileOpen}"
-                     class="hidden lg:hidden pb-6 border-t border-white/10">
-                    <div class="pt-4 space-y-1">
-                        <a href="{{ route('articles.index') }}"
-                           class="block px-4 py-3 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 transition-colors {{ request()->routeIs('articles.*') ? 'text-white bg-white/5' : '' }}">
-                            Articles
-                        </a>
-                        <a href="/#categories"
-                           class="block px-4 py-3 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 transition-colors">
-                            Categories
-                        </a>
-                        <a href="{{ route('about') }}"
-                           class="block px-4 py-3 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 transition-colors {{ request()->routeIs('about') ? 'text-white bg-white/5' : '' }}">
-                            About
-                        </a>
-                        <a href="{{ route('contact') }}"
-                           class="block px-4 py-3 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 transition-colors {{ request()->routeIs('contact') ? 'text-white bg-white/5' : '' }}">
-                            Contact
-                        </a>
-                        <div class="px-4 pt-3 pb-1 border-t border-white/10 mt-2 flex items-center justify-between">
-                            <a href="/admin"
-                               class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 hover:text-white/70 transition-colors duration-300">
-                                Admin
-                            </a>
-                            <a href="{{ route('articles.index') }}"
-                               class="inline-flex items-center px-5 py-2 border border-white text-white text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-white hover:text-neutral-900 transition-all duration-300">
-                                Read
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                <a href="{{ route('articles.index') }}"
+                   class="ml-1 px-5 py-2 text-sm font-semibold rounded-full transition-all duration-200"
+                   style="background: #fff; color: #111; letter-spacing: 0.01em;">
+                    Read
+                </a>
+            </nav>
         </header>
 
         <main class="flex-1">
@@ -127,95 +74,91 @@
             @yield('content')
         </main>
 
-        <footer class="bg-neutral-900 text-white">
-            <div class="container-premium py-20 md:py-24">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
-
-                    {{-- Brand --}}
-                    <div>
-                        <div class="flex items-center gap-2.5 mb-5">
-                            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path d="M14 2L25.258 8.5V21.5L14 28L2.742 21.5V8.5L14 2Z" fill="#5a7a5a" />
-                                <path d="M14 7L20.928 11V19L14 23L7.072 19V11L14 7Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.75"/>
-                                <circle cx="14" cy="15" r="2.5" fill="rgba(255,255,255,0.4)"/>
+        {{-- Footer --}}
+        <footer style="background: #0e0e0e; color: #fff;">
+            {{-- Upper footer --}}
+            <div class="container-premium" style="padding-top: 80px; padding-bottom: 60px;">
+                <div class="flex flex-col lg:flex-row justify-between gap-16">
+                    {{-- Left: Brand + quote --}}
+                    <div style="max-width: 480px;">
+                        <div class="flex items-center gap-3 mb-7">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                                <polygon points="11,1 20,6 20,16 11,21 2,16 2,6" fill="#4a7c59" stroke="#3d6849" stroke-width="0.5"/>
+                                <circle cx="11" cy="11" r="4" fill="#5a8f69"/>
                             </svg>
-                            <h3 class="text-lg font-bold tracking-tight text-white">GymPulse</h3>
+                            <span class="font-semibold text-lg tracking-tight" style="color: #fff; font-family: 'Inter', sans-serif;">GymPulse</span>
                         </div>
-                        <p class="text-neutral-500 text-sm leading-relaxed">
-                            Premium fitness intelligence, performance science, and the art of athletic living. Expert-crafted editorial for the modern athlete.
+                        <p class="font-serif italic leading-relaxed" style="color: rgba(255,255,255,0.35); font-size: 1.05rem; font-family: 'Playfair Display', serif;">
+                            "Premium fitness editorial for athletes who think — evidence-based, independently written, uncompromised."
                         </p>
-                        <div class="flex gap-3 mt-7">
-                            <a href="#" class="w-9 h-9 flex items-center justify-center border border-neutral-800 text-neutral-500 hover:text-sage-400 hover:border-sage-700 transition-all duration-300">
-                                <i class="fab fa-instagram text-sm"></i>
-                            </a>
-                            <a href="#" class="w-9 h-9 flex items-center justify-center border border-neutral-800 text-neutral-500 hover:text-sage-400 hover:border-sage-700 transition-all duration-300">
-                                <i class="fab fa-twitter text-sm"></i>
-                            </a>
-                            <a href="#" class="w-9 h-9 flex items-center justify-center border border-neutral-800 text-neutral-500 hover:text-sage-400 hover:border-sage-700 transition-all duration-300">
-                                <i class="fab fa-youtube text-sm"></i>
-                            </a>
+                    </div>
+
+                    {{-- Right: Current issue + social --}}
+                    <div class="lg:text-right">
+                        <p class="uppercase tracking-[0.18em] text-[10px] font-semibold mb-3" style="color: rgba(255,255,255,0.3);">Current Issue</p>
+                        <p class="font-serif text-3xl font-bold mb-5" style="color: #fff; font-family: 'Playfair Display', serif;">Vol. XII — June 2026</p>
+                        <div class="flex gap-6 lg:justify-end" style="color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;">
+                            <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                            <a href="#" class="hover:text-white transition-colors">Twitter</a>
+                            <a href="#" class="hover:text-white transition-colors">YouTube</a>
                         </div>
                     </div>
-
-                    {{-- Navigation --}}
-                    <div>
-                        <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-7">Navigation</h4>
-                        <ul class="space-y-3.5">
-                            <li><a href="{{ route('home') }}"        class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">Home</a></li>
-                            <li><a href="{{ route('articles.index') }}" class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">Articles</a></li>
-                            <li><a href="{{ route('about') }}"       class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">About</a></li>
-                            <li><a href="{{ route('contact') }}"     class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">Contact</a></li>
-                        </ul>
-                    </div>
-
-                    {{-- Categories — dynamic via $footerCategories view composer --}}
-                    <div>
-                        <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-7">Categories</h4>
-                        @if(isset($footerCategories) && $footerCategories->count())
-                            <ul class="space-y-3.5">
-                                @foreach($footerCategories as $cat)
-                                    <li>
-                                        <a href="{{ route('categories.show', $cat->slug) }}"
-                                           class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">
-                                            {{ $cat->name }}
-                                            <span class="text-neutral-600">({{ $cat->articles_count }})</span>
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </div>
-
-                    {{-- Newsletter mini --}}
-                    <div>
-                        <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-7">The Pulse</h4>
-                        <p class="text-sm text-neutral-500 mb-5 leading-relaxed">
-                            Weekly fitness intelligence delivered to your inbox. No noise, just signal.
-                        </p>
-                        <div class="flex border border-neutral-800">
-                            <input type="email" placeholder="Enter your email"
-                                   class="flex-1 px-4 py-3.5 bg-transparent text-white text-sm placeholder:text-neutral-600 focus:outline-none">
-                            <button class="px-5 py-3.5 bg-sage-600 text-white text-sm font-medium hover:bg-sage-700 transition-all duration-300">
-                                <i class="fas fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
                 </div>
             </div>
 
-            <div class="border-t border-neutral-800/60">
-                <div class="container-premium py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p class="text-sm text-neutral-600">
-                        &copy; {{ date('Y') }} GymPulse.
+            {{-- Divider --}}
+            <div class="container-premium">
+                <div style="height: 1px; background: rgba(255,255,255,0.07);"></div>
+            </div>
+
+            {{-- Lower footer: 3 columns --}}
+            <div class="container-premium" style="padding-top: 48px; padding-bottom: 56px;">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div>
+                        <h4 class="uppercase tracking-[0.18em] text-[10px] font-semibold mb-7" style="color: rgba(255,255,255,0.28);">Editorial</h4>
+                        <ul class="space-y-3">
+                            <li><a href="{{ route('articles.index') }}" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">All Articles</a></li>
+                            <li><a href="{{ route('articles.index') }}" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Training</a></li>
+                            <li><a href="{{ route('articles.index') }}" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Nutrition</a></li>
+                            <li><a href="{{ route('articles.index') }}" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Recovery</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="uppercase tracking-[0.18em] text-[10px] font-semibold mb-7" style="color: rgba(255,255,255,0.28);">Publication</h4>
+                        <ul class="space-y-3">
+                            <li><a href="{{ route('about') }}" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">About Us</a></li>
+                            <li><a href="{{ route('contact') }}" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Contact</a></li>
+                            <li><a href="{{ route('contact') }}" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Write for Us</a></li>
+                            <li><a href="#" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Newsletter</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="uppercase tracking-[0.18em] text-[10px] font-semibold mb-7" style="color: rgba(255,255,255,0.28);">Legal</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Privacy</a></li>
+                            <li><a href="#" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Terms</a></li>
+                            <li><a href="#" class="text-sm footer-link" style="color: rgba(255,255,255,0.45);">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Bottom bar --}}
+            <div style="border-top: 1px solid rgba(255,255,255,0.05);">
+                <div class="container-premium py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+                    <p style="color: rgba(255,255,255,0.2); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;">
+                        © {{ date('Y') }} GymPulse Media. All rights reserved.
                     </p>
-                    <p class="text-[11px] text-neutral-700 uppercase tracking-[0.15em]">
-                        Premium Fitness Intelligence
+                    <p style="color: rgba(255,255,255,0.2); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;">
+                        Founded 2021 &nbsp;|&nbsp; New York
                     </p>
                 </div>
             </div>
         </footer>
-
     </div>
+
+    <style>
+        .footer-link:hover { color: rgba(255,255,255,0.85) !important; transition: color 0.2s; }
+    </style>
 </body>
 </html>

@@ -1,387 +1,260 @@
 @extends('layouts.public')
 
-@section('title', 'GymPulse — Premium Fitness Intelligence')
-@section('meta_description', 'GymPulse delivers premium fitness intelligence, performance science, and the art of athletic living through expert-crafted editorial.')
+@section('title', 'GymPulse — Premium Fitness Editorial')
+@section('meta_description', 'Premium fitness editorial for athletes who think — evidence-based, independently written, uncompromised.')
 
 @section('content')
+    {{-- HERO --}}
+    <section class="relative min-h-screen flex items-center overflow-hidden" style="background: #0a0a0a;">
+        {{-- Background image --}}
+        @php $featuredForHero = $featuredArticles->first(); @endphp
+        @if($featuredForHero && $featuredForHero->image)
+            <div class="absolute inset-0" style="background-image: url('{{ $featuredForHero->image_url }}'); background-size: cover; background-position: center right; opacity: 0.55;"></div>
+        @else
+            <div class="absolute inset-0" style="background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);"></div>
+        @endif
+        <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(5,5,5,0.88) 0%, rgba(5,5,5,0.6) 55%, rgba(5,5,5,0.15) 100%);"></div>
+        <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.0) 60%, rgba(10,10,10,0.5) 100%);"></div>
 
-    {{-- ================================================================
-         HERO
-         ================================================================ --}}
-    <section class="relative min-h-screen hero-glow flex items-center overflow-hidden">
+        <div class="relative container-premium w-full" style="padding-top: 130px; padding-bottom: 80px;">
+            {{-- Eyebrow --}}
+            <div class="flex items-center gap-3 mb-8">
+                <div style="width: 40px; height: 1px; background: rgba(255,255,255,0.4);"></div>
+                <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.55); font-family: 'Inter', sans-serif;">Premium Fitness Editorial</span>
+            </div>
 
-        {{-- Background overlay --}}
-        <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.65) 100%);"></div>
+            {{-- Giant headline --}}
+            <h1 class="font-serif" style="font-family: 'Playfair Display', serif; font-size: clamp(60px, 8vw, 110px); line-height: 1.0; color: #fff; font-weight: 700; margin-bottom: 16px; max-width: 700px;">
+                Where<br>
+                Performance<br>
+                <em style="color: #c8a96e; font-style: italic;">Meets</em><br>
+                Understanding
+            </h1>
 
-        <div class="relative container-premium w-full pt-36 pb-20">
-            <div class="flex items-center justify-between gap-12 lg:gap-20">
+            {{-- Sub-copy --}}
+            <p style="color: rgba(255,255,255,0.6); font-size: 16px; line-height: 1.6; max-width: 380px; margin-bottom: 48px; font-family: 'Inter', sans-serif;">
+                Premium editorial on training, nutrition, recovery, and the science of human performance.
+            </p>
 
-                {{-- Left: content --}}
-                <div class="flex-1 max-w-2xl">
-
-                    {{-- Badge label --}}
-                    <div class="flex items-center gap-3 mb-8" data-aos="fade-up" data-aos-duration="1000">
-                        <div class="w-8 h-px bg-gold-400 flex-shrink-0"></div>
-                        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
-                            Premium Fitness Editorial
-                        </span>
-                    </div>
-
-                    {{-- Headline --}}
-                    <h1 class="heading-serif text-display-md md:text-display text-white leading-[1.05] mb-7 text-balance"
-                        data-aos="fade-up" data-aos-delay="100" data-aos-duration="1000">
-                        Where Performance<br>
-                        <em class="text-gold-400 not-italic" style="font-style: italic;">Meets</em> Understanding
-                    </h1>
-
-                    {{-- Subtext --}}
-                    <p class="text-lg md:text-xl text-white/60 max-w-lg mb-10 leading-relaxed"
-                       data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-                        Premium editorial on training, nutrition, recovery, and the science of human performance.
-                    </p>
-
-                    {{-- Buttons --}}
-                    <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
-                        <a href="{{ route('articles.index') }}" class="btn-primary-light group">
-                            Explore Articles
-                            <i class="fas fa-arrow-right ml-2 text-sm group-hover:translate-x-0.5 transition-transform"></i>
-                        </a>
-                        <a href="{{ route('about') }}" class="btn-outline">
-                            Our Story
-                        </a>
-                    </div>
-
-                </div>
-
-                {{-- Right: vertical stats stack --}}
-                <div class="hidden lg:flex flex-col gap-0 flex-shrink-0 w-48"
-                     data-aos="fade-left" data-aos-delay="400" data-aos-duration="1000">
-
-                    <div class="pb-8">
-                        <div class="font-serif text-5xl font-bold text-white leading-none mb-2">
-                            <span data-counter="{{ $stats['views'] }}" data-duration="2500">0</span>
-                        </div>
-                        <div class="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Monthly Readers</div>
-                    </div>
-
-                    <div class="py-8 border-t border-white/10">
-                        <div class="font-serif text-5xl font-bold text-white leading-none mb-2">
-                            <span data-counter="{{ $stats['articles'] }}" data-duration="2000">0</span>
-                        </div>
-                        <div class="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Expert Articles</div>
-                    </div>
-
-                    <div class="pt-8 border-t border-white/10">
-                        <div class="font-serif text-5xl font-bold text-white leading-none mb-2">
-                            <span data-counter="{{ $stats['authors'] }}" data-duration="2000">0</span>
-                        </div>
-                        <div class="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Expert Authors</div>
-                    </div>
-
-                </div>
-
+            {{-- CTAs --}}
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ route('articles.index') }}"
+                   style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: #fff; color: #111; font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; text-decoration: none; transition: background 0.2s;">
+                    Explore Articles &nbsp;→
+                </a>
+                <a href="{{ route('about') }}"
+                   style="display: inline-flex; align-items: center; padding: 14px 28px; background: rgba(30,30,30,0.8); color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; text-decoration: none; border: 1px solid rgba(255,255,255,0.15); transition: background 0.2s;">
+                    Our Story
+                </a>
             </div>
         </div>
-
-        {{-- Bottom fade --}}
-        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-cream-50 to-transparent pointer-events-none"></div>
     </section>
 
-
-    {{-- ================================================================
-         FEATURED ARTICLES
-         ================================================================ --}}
+    {{-- FEATURED ARTICLES —— "This Week's Features" --}}
     @if($featuredArticles->count())
-        <section class="section-padding bg-white">
-            <div class="container-premium">
-
-                {{-- Section header --}}
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14" data-aos="fade-up">
-                    <div>
-                        <span class="section-label mb-5 inline-flex">Editor's Selection</span>
-                        <h2 class="heading-serif text-heading-md md:text-heading text-neutral-900 mt-4">
-                            This Week's Features
-                        </h2>
+    <section style="background: #f5f4f0; padding: 80px 0 90px;">
+        <div class="container-premium">
+            {{-- Header row --}}
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div style="width: 32px; height: 1px; background: #b5804a;"></div>
+                        <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #b5804a; font-family: 'Inter', sans-serif;">Editor's Selection</span>
                     </div>
-                    <a href="{{ route('articles.index') }}"
-                       class="mt-6 md:mt-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400 hover:text-neutral-900 transition-colors duration-300 flex items-center gap-2 flex-shrink-0">
-                        Full Archive
-                        <i class="fas fa-arrow-right text-xs"></i>
-                    </a>
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 700; color: #111; line-height: 1.1; margin: 0;">This Week's Features</h2>
                 </div>
+                <a href="{{ route('articles.index') }}"
+                   style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #777; text-decoration: none; white-space: nowrap; font-family: 'Inter', sans-serif;">
+                    Full Archive &nbsp;→
+                </a>
+            </div>
 
-                @php
-                    $primaryFeatured = $featuredArticles->shift();
-                    $secondaryFeatured = $featuredArticles;
-                @endphp
+            {{-- Featured grid --}}
+            @php
+                $featuredList = $featuredArticles->values();
+                $mainFeature = $featuredList->get(0);
+                $sideFeatures = $featuredList->slice(1, 2);
+            @endphp
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-
-                    {{-- Primary featured card — full overlay image --}}
-                    @if($primaryFeatured)
-                        <div class="lg:col-span-2">
-                            <x-public.article-card-featured :article="$primaryFeatured" />
-                        </div>
+            <div class="flex gap-0" style="min-height: 520px;">
+                {{-- Left: large feature --}}
+                @if($mainFeature)
+                <div class="flex-1 relative overflow-hidden group" style="max-width: 64%;">
+                    @if($mainFeature->image)
+                        <img src="{{ $mainFeature->image_url }}" alt="{{ $mainFeature->title }}"
+                             class="w-full h-full object-cover absolute inset-0 group-hover:scale-[1.02] transition-transform duration-700"
+                             style="min-height: 520px;">
+                    @else
+                        <div class="absolute inset-0" style="background: #222;"></div>
                     @endif
+                    <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);"></div>
 
-                    {{-- Secondary cards — horizontal stacked layout --}}
-                    <div class="flex flex-col gap-0 border border-cream-200">
-                        @foreach($secondaryFeatured as $article)
-                            @php
-                                $secReadTime = max(1, ceil(str_word_count(strip_tags($article->content)) / 200));
-                            @endphp
-                            <a href="{{ route('articles.show', $article->slug) }}"
-                               class="group flex gap-0 hover:bg-cream-50 transition-colors duration-300 border-b border-cream-200 last:border-b-0"
-                               data-aos="fade-up">
-
-                                {{-- Thumbnail --}}
-                                @if($article->image)
-                                    <div class="img-magazine w-28 flex-shrink-0 self-stretch" style="min-height: 140px;">
-                                        <img src="{{ $article->image_url }}"
-                                             alt="{{ $article->title }}"
-                                             class="w-full h-full object-cover">
-                                    </div>
-                                @else
-                                    <div class="w-28 flex-shrink-0 bg-neutral-100 self-stretch" style="min-height: 140px;"></div>
-                                @endif
-
-                                {{-- Text --}}
-                                <div class="flex flex-col justify-center p-6 flex-1">
-                                    @if($article->category)
-                                        <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sage-600 mb-2">
-                                            {{ $article->category->name }}
-                                        </span>
-                                    @endif
-                                    <h3 class="heading-serif text-base text-neutral-900 leading-snug mb-3 group-hover:text-sage-600 transition-colors duration-300">
-                                        {{ $article->title }}
-                                    </h3>
-                                    <div class="flex items-center gap-3 text-[11px] text-neutral-400">
-                                        <span>{{ $article->author }}</span>
-                                        <span class="text-neutral-300">·</span>
-                                        <span>{{ $secReadTime }} min</span>
-                                    </div>
-                                </div>
-
-                            </a>
-                        @endforeach
+                    {{-- Overlay content --}}
+                    <div class="absolute top-6 left-6 flex gap-3">
+                        @if($mainFeature->category)
+                        <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #c8a96e; font-family: 'Inter', sans-serif;">{{ $mainFeature->category->name }}</span>
+                        @endif
+                        <span style="font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-family: 'Inter', sans-serif;">Cover Story</span>
                     </div>
 
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <div style="width: 24px; height: 1px; background: rgba(255,255,255,0.5); margin-bottom: 14px;"></div>
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: clamp(20px, 2.5vw, 30px); font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 10px;">
+                            <a href="{{ route('articles.show', $mainFeature->slug) }}" style="color: inherit; text-decoration: none;">{{ $mainFeature->title }}</a>
+                        </h3>
+                        @if($mainFeature->excerpt)
+                        <p style="font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; max-width: 420px; font-family: 'Inter', sans-serif;">{{ Str::limit($mainFeature->excerpt, 100) }}</p>
+                        @endif
+                    </div>
+                </div>
+                @endif
+
+                {{-- Right: stacked cards --}}
+                <div class="flex flex-col" style="flex: 1; min-width: 0;">
+                    @foreach($sideFeatures as $sideArticle)
+                    @php $readTime = max(1, ceil(str_word_count(strip_tags($sideArticle->content)) / 200)); @endphp
+                    <a href="{{ route('articles.show', $sideArticle->slug) }}"
+                       class="flex group hover:bg-white transition-colors duration-300"
+                       style="flex: 1; border-bottom: 1px solid rgba(0,0,0,0.08); text-decoration: none;">
+                        {{-- Small image left --}}
+                        @if($sideArticle->image)
+                        <div style="width: 130px; flex-shrink: 0; overflow: hidden;">
+                            <img src="{{ $sideArticle->image_url }}" alt="{{ $sideArticle->title }}"
+                                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                                 style="min-height: 100%;">
+                        </div>
+                        @endif
+                        {{-- Text right --}}
+                        <div class="flex flex-col justify-between p-6" style="flex: 1; min-width: 0;">
+                            @if($sideArticle->category)
+                            <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #777; font-family: 'Inter', sans-serif;">{{ $sideArticle->category->name }}</span>
+                            @endif
+                            <h4 style="font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #111; line-height: 1.3; margin: 10px 0;">{{ $sideArticle->title }}</h4>
+                            <div class="flex items-center justify-between">
+                                <span style="font-size: 11px; color: #999; font-family: 'Inter', sans-serif;">{{ $sideArticle->author }}</span>
+                                <span style="font-size: 11px; color: #bbb; font-family: 'Inter', sans-serif;">{{ $readTime }} min</span>
+                            </div>
+                        </div>
+                    </a>
+                    @endforeach
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
     @endif
 
-
-    {{-- ================================================================
-         CATEGORIES
-         ================================================================ --}}
+    {{-- CATEGORIES —— "What Are You Working On?" --}}
     @if($categories->count())
-        <section id="categories" class="section-padding bg-neutral-950">
-            <div class="container-premium">
-
-                {{-- Heading only — no label per Figma --}}
-                <div class="mb-12" data-aos="fade-up">
-                    <h2 class="heading-serif text-heading-md md:text-heading text-white">
-                        What Are You<br>Working On?
-                    </h2>
+    <section style="background: #0a0a0a; padding: 80px 0 90px;">
+        <div class="container-premium">
+            {{-- Header --}}
+            <div class="mb-16">
+                <div class="flex items-center gap-3 mb-5">
+                    <div style="width: 32px; height: 1px; background: rgba(255,255,255,0.3);"></div>
+                    <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-family: 'Inter', sans-serif;">Browse by Topic</span>
                 </div>
-
-                {{-- Numbered list --}}
-                <div class="border-t border-white/10">
-                    @foreach($categories as $category)
-                        <a href="{{ route('categories.show', $category->slug) }}"
-                           class="group category-row"
-                           data-aos="fade-up"
-                           data-aos-delay="{{ $loop->index * 40 }}">
-
-                            {{-- Zero-padded index --}}
-                            <span class="category-row-number">
-                                {{ str_pad($loop->index + 1, 2, '0', STR_PAD_LEFT) }}
-                            </span>
-
-                            {{-- Category name --}}
-                            <span class="category-row-name">
-                                {{ $category->name }}
-                            </span>
-
-                            {{-- Article count --}}
-                            <span class="category-row-count">
-                                {{ $category->articles_count }}&nbsp;{{ Str::plural('Article', $category->articles_count) }}
-                            </span>
-
-                        </a>
-                    @endforeach
-                </div>
-
+                <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 60px); font-weight: 700; color: #fff; line-height: 1.1; margin: 0;">What Are You<br>Working On?</h2>
             </div>
-        </section>
+
+            {{-- Category rows (editorial directory style) --}}
+            <div>
+                @foreach($categories as $category)
+                <a href="{{ route('categories.show', $category->slug) }}"
+                   class="flex items-center group"
+                   style="border-top: 1px solid rgba(255,255,255,0.07); padding: 28px 0; text-decoration: none; transition: padding-left 0.3s;">
+                    <span style="font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.2); font-family: 'Inter', sans-serif; width: 40px; flex-shrink: 0; letter-spacing: 0.05em;">
+                        {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                    </span>
+                    <span style="font-family: 'Playfair Display', serif; font-size: clamp(26px, 3.5vw, 42px); font-weight: 700; color: #fff; flex: 1; transition: color 0.3s; padding-left: 16px;"
+                          class="group-hover:text-[#c8a96e]">
+                        {{ $category->name }}
+                    </span>
+                    <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.25); font-family: 'Inter', sans-serif; white-space: nowrap;">
+                        {{ $category->articles_count }} Articles
+                    </span>
+                </a>
+                @endforeach
+                {{-- Bottom border --}}
+                <div style="border-top: 1px solid rgba(255,255,255,0.07);"></div>
+            </div>
+        </div>
+    </section>
     @endif
 
-
-    {{-- ================================================================
-         STATISTICS
-         ================================================================ --}}
-    <section class="section-padding bg-cream-50">
+    {{-- QUOTE SECTION --}}
+    <section style="background: #f0ede6; padding: 100px 0;">
         <div class="container-premium">
+            <div class="flex flex-col items-center text-center" style="max-width: 760px; margin: 0 auto;">
+                {{-- Vertical line above --}}
+                <div style="width: 1px; height: 60px; background: rgba(0,0,0,0.15); margin-bottom: 40px;"></div>
 
-            {{-- Label --}}
-            <div class="mb-16" data-aos="fade-up">
-                <span class="section-label">By the Numbers</span>
-            </div>
+                <blockquote style="font-family: 'Playfair Display', serif; font-size: clamp(20px, 2.8vw, 30px); font-style: italic; color: #1a1a1a; line-height: 1.6; font-weight: 500; margin: 0 0 36px;">
+                    "The athletes who make the most consistent progress are rarely the ones who train hardest in any given week. They are the ones who train consistently over years."
+                </blockquote>
 
-            {{-- 4-col stat row with vertical dividers --}}
-            <div class="grid grid-cols-2 lg:grid-cols-4" data-aos="fade-up" data-aos-delay="100">
-
-                <div class="pr-8 md:pr-12 pb-10 lg:pb-0 lg:border-r border-neutral-200">
-                    <div class="stat-number-editorial">
-                        <span data-counter="{{ $stats['articles'] }}" data-duration="2000">0</span>+
-                    </div>
-                    <span class="stat-underline"></span>
-                    <div class="stat-label-editorial">Expert Articles</div>
-                </div>
-
-                <div class="pl-8 md:pl-12 pr-8 md:pr-12 pb-10 lg:pb-0 lg:border-r border-neutral-200">
-                    <div class="stat-number-editorial">
-                        <span data-counter="{{ $stats['views'] }}" data-duration="2500">0</span>K
-                    </div>
-                    <span class="stat-underline"></span>
-                    <div class="stat-label-editorial">Monthly Readers</div>
-                </div>
-
-                <div class="pr-8 md:pr-12 lg:pl-12 lg:border-r border-neutral-200">
-                    <div class="stat-number-editorial">
-                        <span data-counter="{{ $stats['authors'] }}" data-duration="2000">0</span>
-                    </div>
-                    <span class="stat-underline"></span>
-                    <div class="stat-label-editorial">Expert Authors</div>
-                </div>
-
-                <div class="pl-8 md:pl-12 lg:pl-12">
-                    <div class="stat-number-editorial">
-                        <span data-counter="{{ $stats['categories'] }}" data-duration="2000">0</span>
-                    </div>
-                    <span class="stat-underline"></span>
-                    <div class="stat-label-editorial">Topics Covered</div>
-                </div>
-
-            </div>
-
-        </div>
-
-        {{-- Quote block — full width, slightly off-white bg --}}
-        <div class="bg-cream-100 mt-20">
-            <div class="container-premium">
-                <div class="quote-block" data-aos="fade-up">
-                    <span class="quote-block-marker"></span>
-                    <p class="quote-block-text">
-                        "The athletes who make the most consistent progress are rarely the ones who train hardest — they are the ones who recover best, think clearly, and know when to hold back."
-                    </p>
+                {{-- Attribution with lines --}}
+                <div class="flex items-center gap-5">
+                    <div style="width: 36px; height: 1px; background: #b5804a;"></div>
+                    <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #b5804a; font-family: 'Inter', sans-serif;">Dr. Marcus Reid — Lead Science Writer</span>
+                    <div style="width: 36px; height: 1px; background: #b5804a;"></div>
                 </div>
             </div>
         </div>
-
     </section>
 
-
-    {{-- ================================================================
-         LATEST ARTICLES
-         ================================================================ --}}
+    {{-- LATEST ARTICLES —— "Fresh from the Desk" --}}
     @if($latestArticles->count())
-        <section class="section-padding bg-white">
-            <div class="container-premium">
-
-                {{-- Section header --}}
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14" data-aos="fade-up">
-                    <div>
-                        <span class="section-label mb-5 inline-flex">Latest</span>
-                        <h2 class="heading-serif text-heading-md md:text-heading text-neutral-900 mt-4">
-                            Fresh from the Desk
-                        </h2>
-                    </div>
-                    <a href="{{ route('articles.index') }}"
-                       class="mt-6 md:mt-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400 hover:text-neutral-900 transition-colors duration-300 flex items-center gap-2 flex-shrink-0">
-                        All Articles
-                        <i class="fas fa-arrow-right text-xs"></i>
-                    </a>
-                </div>
-
-                {{-- 2-column grid --}}
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
-                    @foreach($latestArticles as $article)
-                        <x-public.article-card-editorial :article="$article" />
-                    @endforeach
-                </div>
-
-            </div>
-        </section>
-    @endif
-
-
-    {{-- ================================================================
-         NEWSLETTER
-         ================================================================ --}}
-    <section class="section-padding bg-neutral-950">
+    <section style="background: #f5f4f0; padding: 80px 0 90px;">
         <div class="container-premium">
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-
-                {{-- Left: copy + last issue --}}
-                <div data-aos="fade-up">
-
-                    {{-- Label --}}
-                    <span class="section-label-light mb-6 inline-flex">Weekly Newsletter</span>
-
-                    {{-- Heading --}}
-                    <h2 class="heading-serif text-heading-md md:text-heading text-white mt-5 mb-6 leading-tight">
-                        The Weekly<br>
-                        <em class="text-gold-400" style="font-style: italic;">Dispatch</em>
-                    </h2>
-
-                    {{-- Body --}}
-                    <p class="text-neutral-400 text-base leading-relaxed mb-10 max-w-sm">
-                        One carefully edited email per week. No noise, no hype — just the best in fitness intelligence, delivered every Sunday.
-                    </p>
-
-                    {{-- Last Issue box --}}
-                    @if($latestArticles->first())
-                        <div class="last-issue-box">
-                            <span class="last-issue-label">Last Issue</span>
-                            <span class="last-issue-title">
-                                "{{ $latestArticles->first()->title }}"
-                            </span>
-                        </div>
-                    @endif
-
-                </div>
-
-                {{-- Right: form --}}
-                <div data-aos="fade-up" data-aos-delay="150">
-
-                    {{-- Email field --}}
-                    <div class="mb-5">
-                        <label class="block text-[10px] font-semibold uppercase tracking-[0.25em] text-white/40 mb-3">
-                            Email Address
-                        </label>
-                        <input type="email"
-                               placeholder="your@email.com"
-                               class="underline-input">
+            {{-- Header row --}}
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div style="width: 32px; height: 1px; background: #b5804a;"></div>
+                        <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #b5804a; font-family: 'Inter', sans-serif;">Latest</span>
                     </div>
-
-                    {{-- Subscribe button --}}
-                    <button type="button" class="btn-subscribe mt-6">
-                        Subscribe — Free
-                    </button>
-
-                    {{-- Helper text --}}
-                    <p class="text-[11px] text-neutral-600 mt-4 tracking-wide">
-                        Unsubscribe anytime. No spam, ever.
-                    </p>
-
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 48px); font-weight: 700; color: #111; line-height: 1.1; margin: 0;">Fresh from the Desk</h2>
                 </div>
-
+                <a href="{{ route('articles.index') }}"
+                   style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #777; text-decoration: none; white-space: nowrap; font-family: 'Inter', sans-serif;">
+                    All Articles &nbsp;→
+                </a>
             </div>
 
+            {{-- 2-column grid, large image cards --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                @foreach($latestArticles->take(4) as $article)
+                @php $readTime = max(1, ceil(str_word_count(strip_tags($article->content)) / 200)); @endphp
+                <article class="group" style="background: transparent;">
+                    {{-- Image: large aspect ratio --}}
+                    @if($article->image)
+                    <div class="relative overflow-hidden" style="aspect-ratio: 16/9;">
+                        @if($article->category)
+                        <span class="absolute top-4 left-4 z-10"
+                              style="font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: rgba(30,30,30,0.75); padding: 5px 10px; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px);">
+                            {{ $article->category->name }}
+                        </span>
+                        @endif
+                        <img src="{{ $article->image_url }}" alt="{{ $article->title }}"
+                             class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700">
+                    </div>
+                    @endif
+                    {{-- Text below --}}
+                    <div style="padding: 18px 0 0;">
+                        <p style="font-size: 11px; color: #999; font-family: 'Inter', sans-serif; margin-bottom: 8px;">
+                            {{ $article->published_at->format('F j, Y') }} &nbsp;·&nbsp; {{ $readTime }} min read
+                        </p>
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 6px;">
+                            <a href="{{ route('articles.show', $article->slug) }}" style="color: inherit; text-decoration: none;">{{ $article->title }}</a>
+                        </h3>
+                        @if($article->excerpt)
+                        <p style="font-size: 13px; color: #666; line-height: 1.55; font-family: 'Inter', sans-serif;">{{ Str::limit($article->excerpt, 90) }}</p>
+                        @endif
+                    </div>
+                </article>
+                @endforeach
+            </div>
         </div>
     </section>
-
+    @endif
 @endsection

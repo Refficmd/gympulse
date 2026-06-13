@@ -5,64 +5,41 @@
     $hasImage = $article->image !== null;
 @endphp
 
-<article class="group relative overflow-hidden bg-neutral-900" data-aos="fade-up">
+{{-- Strict Aspect Ratio for the Hero Card (Portrait format) --}}
+<article class="group relative overflow-hidden rounded bg-neutral-900 h-full w-full min-h-[500px] lg:min-h-[600px] aspect-[4/5] lg:aspect-auto">
 
-    {{-- Full-bleed image --}}
-    <div class="img-magazine w-full" style="height: clamp(420px, 55vw, 640px);">
+    <div class="absolute inset-0 w-full h-full">
         @if($hasImage)
-            <a href="{{ route('articles.show', $article->slug) }}" tabindex="-1" aria-hidden="true">
-                <img src="{{ $article->image_url }}"
-                     alt="{{ $article->title }}"
-                     class="w-full h-full object-cover">
+            <a href="{{ route('articles.show', $article->slug) }}" class="block w-full h-full">
+                <img src="{{ $article->image_url }}" alt="{{ $article->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
             </a>
         @else
             <div class="w-full h-full bg-neutral-800"></div>
         @endif
     </div>
 
-    {{-- Gradient overlay --}}
-    <div class="card-overlay-gradient"></div>
+    {{-- Gradient Bottom Overlay --}}
+    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent pointer-events-none"></div>
 
-    {{-- Top-left category tag --}}
-    @if($article->category)
-        <div class="absolute top-7 left-7 z-10">
-            <a href="{{ route('categories.show', $article->category->slug) }}"
-               class="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors duration-300">
-                {{ $article->category->name }}&nbsp;&nbsp;·&nbsp;&nbsp;Cover Story
-            </a>
-        </div>
-    @endif
+    {{-- Content --}}
+    <div class="absolute bottom-0 left-0 right-0 z-10 p-8 md:p-12 pointer-events-none">
 
-    {{-- Bottom overlay: accent line + title + excerpt + meta --}}
-    <div class="absolute bottom-0 left-0 right-0 z-10 p-8 md:p-10 lg:p-12">
+        <div class="w-10 h-px bg-[#C4A35A] mb-6"></div>
 
-        {{-- Small accent line --}}
-        <div class="w-8 h-px bg-gold-400 mb-6"></div>
-
-        {{-- Title --}}
-        <h2 class="heading-serif text-heading-md md:text-heading text-white mb-4 leading-tight">
-            <a href="{{ route('articles.show', $article->slug) }}"
-               class="hover:text-gold-400 transition-colors duration-300">
+        <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-[1.1] tracking-tight pr-8">
+            <a href="{{ route('articles.show', $article->slug) }}" class="pointer-events-auto hover:text-[#C4A35A] transition-colors duration-300">
                 {{ $article->title }}
             </a>
         </h2>
 
-        {{-- Excerpt --}}
-        <p class="text-white/60 text-sm md:text-base leading-relaxed mb-6 max-w-xl line-clamp-2">
+        <p class="text-white/60 text-base leading-relaxed mb-8 line-clamp-2 max-w-xl font-light">
             {{ $article->excerpt }}
         </p>
 
-        {{-- Meta --}}
-        <div class="flex items-center gap-5 text-[11px] text-white/40 uppercase tracking-wider">
+        <div class="flex items-center gap-4 text-[10px] text-white/50 uppercase tracking-widest font-bold">
             <span>{{ $article->author }}</span>
-            <span class="w-px h-3 bg-white/20 flex-shrink-0"></span>
+            <span class="w-1 h-1 rounded-full bg-white/30"></span>
             <span>{{ $readTime }} min read</span>
-            @if($article->published_at)
-                <span class="w-px h-3 bg-white/20 flex-shrink-0"></span>
-                <span>{{ $article->published_at->format('M d, Y') }}</span>
-            @endif
         </div>
-
     </div>
-
 </article>
