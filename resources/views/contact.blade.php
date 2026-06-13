@@ -58,14 +58,14 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" style="margin-bottom: 24px;">
                             <div>
                                 <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #999; font-family: 'Inter', sans-serif; display: block; margin-bottom: 10px;">Full Name</label>
-                                <input type="text" name="name" value="{{ old('name') }}" placeholder="Jane Smith"
+                                <input type="text" name="name" value="{{ old('name') }}" placeholder="Your Name"
                                        style="width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(0,0,0,0.2); padding: 10px 0; font-size: 15px; color: #111; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s;"
                                        onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='rgba(0,0,0,0.2)'">
                                 @error('name')<p style="color: #c0392b; font-size: 12px; margin-top: 4px;">{{ $message }}</p>@enderror
                             </div>
                             <div>
                                 <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #999; font-family: 'Inter', sans-serif; display: block; margin-bottom: 10px;">Email Address</label>
-                                <input type="email" name="email" value="{{ old('email') }}" placeholder="jane@example.com"
+                                <input type="email" name="email" value="{{ old('email') }}" placeholder="your.email@example.com"
                                        style="width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(0,0,0,0.2); padding: 10px 0; font-size: 15px; color: #111; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s;"
                                        onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='rgba(0,0,0,0.2)'">
                                 @error('email')<p style="color: #c0392b; font-size: 12px; margin-top: 4px;">{{ $message }}</p>@enderror

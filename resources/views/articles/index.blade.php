@@ -6,7 +6,7 @@
 @section('content')
 
     {{-- HERO --}}
-    <section style="background: #f5f4f0; padding: 140px 0 60px;">
+    <section style="background: #EDEAE2; padding: 140px 0 60px;">
         <div class="container-premium">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
                 <div>
@@ -29,9 +29,9 @@
                         <input type="hidden" name="category" value="{{ request('category') }}">
                     @endif
                     <div style="position: relative;">
-                        <i class="fas fa-search" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: #aaa; font-size: 13px;"></i>
+                        <i class="fas fa-search" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: #a0896a; font-size: 13px;"></i>
                         <input type="text" name="search" placeholder="Search articles..." value="{{ request('search') }}"
-                               style="width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(0,0,0,0.2); padding: 10px 0 10px 24px; font-size: 14px; color: #111; font-family: 'Inter', sans-serif; outline: none;">
+                               style="width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(0,0,0,0.18); padding: 10px 0 10px 24px; font-size: 14px; color: #111; font-family: 'Inter', sans-serif; outline: none;">
                     </div>
                 </form>
             </div>
@@ -39,12 +39,12 @@
     </section>
 
     {{-- FILTER TABS --}}
-    <section style="background: #f5f4f0; padding: 0 0 48px;">
+    <section style="background: #EDEAE2; padding: 0 0 48px;">
         <div class="container-premium">
             <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 32px;">
                 <div class="flex flex-wrap gap-2">
                     <a href="{{ route('articles.index') }}"
-                       style="padding: 10px 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; font-family: 'Inter', sans-serif; text-decoration: none; border: 1px solid {{ !request('category') ? '#111' : 'rgba(0,0,0,0.15)' }}; background: {{ !request('category') ? '#111' : 'transparent' }}; color: {{ !request('category') ? '#fff' : '#555' }}; transition: all 0.2s;">
+                       style="padding: 8px 20px; font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; text-decoration: none; border: 1px solid {{ !request('category') ? '#111' : 'rgba(0,0,0,0.15)' }}; background: {{ !request('category') ? '#111' : 'transparent' }}; color: {{ !request('category') ? '#fff' : '#555' }}; border-radius: 999px; transition: all 0.2s;">
                         All
                     </a>
                     @php
@@ -52,7 +52,7 @@
                     @endphp
                     @foreach($filterCategories as $cat)
                     <a href="{{ route('articles.index', ['category' => $cat->slug]) }}"
-                       style="padding: 10px 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; font-family: 'Inter', sans-serif; text-decoration: none; border: 1px solid {{ request('category') === $cat->slug ? '#111' : 'rgba(0,0,0,0.15)' }}; background: {{ request('category') === $cat->slug ? '#111' : 'transparent' }}; color: {{ request('category') === $cat->slug ? '#fff' : '#555' }}; transition: all 0.2s;">
+                       style="padding: 8px 20px; font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; text-decoration: none; border: 1px solid {{ request('category') === $cat->slug ? '#111' : 'rgba(0,0,0,0.2)' }}; background: {{ request('category') === $cat->slug ? '#111' : 'transparent' }}; color: {{ request('category') === $cat->slug ? '#fff' : '#444' }}; border-radius: 999px; transition: all 0.2s;">
                         {{ $cat->name }}
                     </a>
                     @endforeach
@@ -62,7 +62,7 @@
     </section>
 
     {{-- ARTICLES GRID --}}
-    <section style="background: #f5f4f0; padding: 0 0 100px;">
+    <section style="background: #EDEAE2; padding: 0 0 100px;">
         <div class="container-premium">
             @if($articles->count())
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
@@ -73,9 +73,8 @@
                         <div class="relative overflow-hidden" style="aspect-ratio: 4/3; margin-bottom: 20px;">
                             @if($article->category)
                             <span class="absolute top-4 left-4 z-10"
-                                  style="font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: rgba(30,30,30,0.75); padding: 5px 10px; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px);">
+                                  style="font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: rgba(20,20,20,0.7); padding: 5px 10px; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px);">
                                 {{ $article->category->name }}
-                                <span style="opacity: 0.5; margin: 0 4px;">·</span> Cover Story
                             </span>
                             @endif
                             <a href="{{ route('articles.show', $article->slug) }}">
@@ -85,16 +84,21 @@
                         </div>
                         @endif
                         <div>
-                            <p style="font-size: 11px; color: #999; font-family: 'Inter', sans-serif; margin-bottom: 10px; letter-spacing: 0.02em;">
-                                {{ $article->published_at->format('F j, Y') }} &nbsp;·&nbsp; {{ $readTime }} min read
+                            @if($article->category)
+                            <p style="font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #b5804a; font-family: 'Inter', sans-serif; margin-bottom: 8px;">
+                                {{ $article->category->name }}
                             </p>
-                            <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 8px;">
+                            @endif
+                            <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 10px;">
                                 <a href="{{ route('articles.show', $article->slug) }}" style="color: inherit; text-decoration: none;">{{ $article->title }}</a>
                             </h3>
                             @if($article->excerpt)
-                            <p style="font-size: 13px; color: #666; line-height: 1.6; font-family: 'Inter', sans-serif; margin-bottom: 12px;">{{ Str::limit($article->excerpt, 90) }}</p>
+                            <p style="font-size: 13px; color: #7a6a54; line-height: 1.65; font-family: 'Inter', sans-serif; margin-bottom: 14px;">{{ Str::limit($article->excerpt, 90) }}</p>
                             @endif
-                            <p style="font-size: 12px; color: #aaa; font-family: 'Inter', sans-serif;">{{ $article->author }}</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 12px; margin-top: 4px;">
+                                <p style="font-size: 12px; color: #6b5b45; font-family: 'Inter', sans-serif; font-weight: 500;">{{ $article->author }}</p>
+                                <p style="font-size: 11px; color: #a0896a; font-family: 'Inter', sans-serif;">{{ $readTime }} min</p>
+                            </div>
                         </div>
                     </article>
                     @endforeach
@@ -109,7 +113,7 @@
             @else
                 <div style="text-align: center; padding: 80px 0;">
                     <p style="font-family: 'Playfair Display', serif; font-size: 24px; color: #111; margin-bottom: 12px;">No articles found</p>
-                    <p style="font-size: 14px; color: #999; font-family: 'Inter', sans-serif; margin-bottom: 24px;">
+                    <p style="font-size: 14px; color: #a0896a; font-family: 'Inter', sans-serif; margin-bottom: 24px;">
                         @if(request('search'))
                             No articles match "{{ request('search') }}". Try different keywords.
                         @else

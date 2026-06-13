@@ -5,27 +5,8 @@
 
 @section('content')
 
-    {{-- HERO: dark, minimal --}}
-    <section style="background: #0a0a0a; padding: 140px 0 80px;">
-        <div class="container-premium">
-            <div style="max-width: 700px;">
-                <div class="flex items-center gap-3 mb-6">
-                    <div style="width: 32px; height: 1px; background: #b5804a;"></div>
-                    <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #b5804a; font-family: 'Inter', sans-serif;">About GymPulse</span>
-                </div>
-                <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 24px;">
-                    Built for athletes<br>
-                    <em style="color: #c8a96e; font-style: italic;">who read.</em>
-                </h1>
-                <p style="font-size: 17px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 560px; font-family: 'Inter', sans-serif;">
-                    We are a premium fitness editorial platform dedicated to science-backed training intelligence, evidence-based nutrition, and the mindset of champions.
-                </p>
-            </div>
-        </div>
-    </section>
-
     {{-- STORY: cream bg, 2-col text --}}
-    <section style="background: #f5f4f0; padding: 100px 0;">
+    <section style="background: #f5f4f0; padding: 160px 0 100px;">
         <div class="container-premium">
 
             {{-- Big headline --}}
@@ -53,55 +34,34 @@
         </div>
     </section>
 
-    {{-- MISSION: 2-col split, dark right panel --}}
+    {{-- MISSION: full-width 2-col split, no container --}}
     <section style="background: #f5f4f0; padding: 0 0 100px;">
-        <div class="container-premium">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-0" style="border-top: 1px solid rgba(0,0,0,0.1);">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; border-top: 1px solid rgba(0,0,0,0.1);">
 
-                {{-- Left: image placeholder / battle rope --}}
-                <div style="background: #111; min-height: 500px; position: relative; overflow: hidden;">
-                    <div style="position: absolute; bottom: 24px; left: 24px; background: #4a7c59; padding: 16px 20px; display: flex; align-items: center; gap: 12px;">
-                        <span style="font-size: 36px; font-weight: 700; color: #fff; font-family: 'Playfair Display', serif; line-height: 1;">5</span>
-                        <div>
-                            <p style="font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); font-family: 'Inter', sans-serif;">Years</p>
-                            <p style="font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); font-family: 'Inter', sans-serif;">Publishing</p>
-                        </div>
-                    </div>
-                </div>
+            {{-- Left: image / battle rope — full height --}}
+            <div style="background: #111; position: relative; overflow: hidden; min-height: 600px;">
+                {{-- Ganti src dengan path foto battle rope kamu --}}
+                {{-- <img src="..." style="width:100%; height:100%; object-fit:cover; opacity:0.85;"> --}}
 
-                {{-- Right: dark panel with mission text + stats --}}
-                <div style="background: #111; padding: 60px 48px;">
-                    <div class="flex items-center gap-3 mb-8">
-                        <div style="width: 32px; height: 1px; background: #b5804a;"></div>
-                        <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #b5804a; font-family: 'Inter', sans-serif;">Our Mission</span>
-                    </div>
-                    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(28px, 3vw, 40px); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 28px;">
-                        Raise the standard<br>of fitness media.
-                    </h2>
-                    <p style="font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 16px; font-family: 'Inter', sans-serif;">
-                        Most fitness content is optimized for clicks, not comprehension. It repeats myths, promotes supplements without evidence, and treats its audience as consumers rather than thinkers.
-                    </p>
-                    <p style="font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 48px; font-family: 'Inter', sans-serif;">
-                        We exist to do the opposite. Every article we publish is rigorously researched, editorially independent, and written with the assumption that our readers are intelligent adults who can handle nuance.
-                    </p>
-
-                    {{-- Stats row --}}
-                    <div class="grid grid-cols-3 gap-8" style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 40px;">
-                        <div>
-                            <p style="font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #fff; line-height: 1;">240+</p>
-                            <p style="font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); font-family: 'Inter', sans-serif; margin-top: 6px;">Articles</p>
-                        </div>
-                        <div>
-                            <p style="font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #fff; line-height: 1;">58K</p>
-                            <p style="font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); font-family: 'Inter', sans-serif; margin-top: 6px;">Readers/mo</p>
-                        </div>
-                        <div>
-                            <p style="font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #fff; line-height: 1;">12</p>
-                            <p style="font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); font-family: 'Inter', sans-serif; margin-top: 6px;">Authors</p>
-                        </div>
-                    </div>
-                </div>
             </div>
+
+            {{-- Right: dark panel mission text, no stats --}}
+            <div style="background: #111; padding: 80px 64px; display: flex; flex-direction: column; justify-content: center;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 32px;">
+                    <div style="width: 32px; height: 1px; background: #b5804a;"></div>
+                    <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #b5804a; font-family: 'Inter', sans-serif;">Our Mission</span>
+                </div>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(32px, 3.5vw, 52px); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 32px;">
+                    Raise the standard<br>of fitness media.
+                </h2>
+                <p style="font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.85; margin-bottom: 20px; font-family: 'Inter', sans-serif;">
+                    Most fitness content is optimized for clicks, not comprehension. It repeats myths, promotes supplements without evidence, and treats its audience as consumers rather than thinkers.
+                </p>
+                <p style="font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.85; font-family: 'Inter', sans-serif;">
+                    We exist to do the opposite. Every article we publish is rigorously researched, editorially independent, and written with the assumption that our readers are intelligent adults who can handle nuance.
+                </p>
+            </div>
+
         </div>
     </section>
 
